@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Busi Silks — Handloom & Heritage Saree Boutique</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client v2 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF7F2',
+            sand: '#F2ECE1',
+            maroon: {
+              DEFAULT: '#6B1D2F',
+              dark: '#4D1220',
+              light: '#8A283F',
+            },
+            gold: {
+              DEFAULT: '#C59B27',
+              light: '#E3C567',
+              dark: '#9A7414',
+            },
+            charcoal: '#1E1B18',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar & smooth transitions */
+    body {
+      background-color: #FAF7F2;
+      color: #1E1B18;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-maroon selection:text-ivory">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon text-gold-light flex items-center justify-center shadow-sm border border-gold/40 shrink-0 group-hover:scale-105 transition-transform">
+          <!-- Zari Paisley / Loom Emblem SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3C7.5 3 4 6.8 4 11.5C4 16.5 8.5 21 14 21C17.5 21 20 18.5 20 15.5C20 12.8 17.8 11 15.5 11C13.5 11 12 12.3 12 14C12 15.3 13 16.3 14.2 16.3" stroke-linecap="round"/>
+            <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <span id="headerBrandName" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-maroon block leading-none">
+            Busi Silks
+          </span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-stone-500 font-medium block mt-0.5">
+            Handloom Atelier
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="#catalog" class="hover:text-maroon transition-colors">All Sarees</a>
+        <button type="button" onclick="quickFilterFabric('Dharmavaram')" class="hover:text-maroon transition-colors">Dharmavaram</button>
+        <button type="button" onclick="quickFilterFabric('Mysore Silk')" class="hover:text-maroon transition-colors">Mysore Silk</button>
+        <button type="button" onclick="quickFilterFabric('Kanjeevaram')" class="hover:text-maroon transition-colors">Kanjeevaram</button>
+        <a href="#how-to-order" class="hover:text-maroon transition-colors">How to Order</a>
+      </nav>
+
+      <!-- Right Actions: Direct WhatsApp & Admin Login / Panel Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          onclick="openGeneralWhatsApp()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95"
+          title="Chat directly on WhatsApp"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.937 9.937 0 0 0 19.08 4.92 9.908 9.908 0 0 0 12.031 2zm5.822 14.262c-.246.693-1.434 1.326-1.992 1.408-.512.076-1.16.108-1.873-.118-.433-.138-.988-.321-1.699-.628-2.988-1.29-4.939-4.299-5.088-4.498-.149-.199-1.215-1.617-1.215-3.084 0-1.467.768-2.188 1.041-2.486.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.597.845 2.064.919 2.213.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.772 1.273 1.658 2.063 1.139 1.016 2.099 1.331 2.397 1.48.298.149.472.124.646-.075.174-.199.745-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.125.075.721-.171 1.414z"/>
+          </svg>
+          <span class="hidden sm:inline">Chat on WhatsApp</span>
+          <span class="sm:hidden">WhatsApp</span>
+        </button>
+
+        <!-- Guest View: Subtle Admin Login Button -->
+        <button
+          type="button"
+          id="navAdminLoginBtn"
+          onclick="toggleLoginModal(true)"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-sand hover:bg-stone-200/80 text-stone-700 border border-stone-300/80 text-xs font-semibold transition-colors"
+          title="Seller / Admin Login"
+        >
+          <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Admin Login</span>
+        </button>
+
+        <!-- Authenticated Admin View: Admin Panel + Logout -->
+        <div id="navAdminControls" class="hidden items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onclick="toggleAdminDrawer(true)"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-maroon hover:bg-maroon-dark text-ivory text-xs font-semibold shadow-sm transition-colors"
+          >
+            <span>+ Admin Panel</span>
+          </button>
+          <button
+            type="button"
+            onclick="logoutAdmin()"
+            class="px-2.5 sm:px-3 py-2 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-semibold transition-colors"
+            title="Logout Admin"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== EDITORIAL HERO BANNER ==================== -->
+  <section class="relative overflow-hidden bg-maroon-dark text-ivory">
+    <!-- Decorative Woven Silk SVG Background Pattern -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="zari-motif" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#E3C567" stroke-width="1"/>
+            <circle cx="30" cy="30" r="6" fill="none" stroke="#E3C567" stroke-width="1"/>
+            <circle cx="30" cy="30" r="1.5" fill="#E3C567"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#zari-motif)"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-medium tracking-wider uppercase mb-5">
+            <span>✦ Handloom & Heritage Saree Lookbook</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight text-ivory">
+            Six Yards of <span class="italic text-gold-light font-normal">Timeless</span> Indian Craftsmanship
+          </h1>
+          <p class="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-stone-200/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Curated directly from master weavers across India. Browse available pieces in our live catalog and connect directly on WhatsApp to reserve your saree.
+          </p>
+          <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a
+              href="#catalog"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gold hover:bg-gold-light text-charcoal font-semibold text-sm tracking-wide shadow-lg shadow-black/25 transition-all text-center"
+            >
+              Explore Collection
+            </a>
+            <button
+              type="button"
+              onclick="openGeneralWhatsApp()"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-ivory font-medium text-sm transition-all text-center"
+            >
+              Chat Directly on WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto">
+            <div class="rounded-2xl overflow-hidden border border-gold/40 shadow-2xl bg-gradient-to-br from-[#8A1C33] via-[#5E1122] to-[#2F0811] p-5 sm:p-6">
+              <!-- Stylized Silk Pallu Artwork -->
+              <div class="aspect-[4/3] rounded-xl overflow-hidden relative border border-gold/30 flex flex-col justify-between p-5"
+                   style="background: radial-gradient(circle at 20% 20%, #B82946 0%, #5D0F21 65%, #340711 100%);">
+                <!-- Gold Zari Border Top -->
+                <div class="h-3 w-full rounded-sm opacity-90" style="background: repeating-linear-gradient(90deg, #E3C567 0px, #E3C567 6px, transparent 6px, transparent 10px);"></div>
+
+                <div class="my-auto text-center">
+                  <p class="font-serif italic text-gold-light text-lg sm:text-xl">Signature Festive Weave</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-ivory mt-1">Korvai Kanjeevaram</p>
+                  <p class="text-xs uppercase tracking-[0.2em] text-gold-light/80 mt-2">Pure Mulberry Silk • Gold Zari</p>
+                </div>
+
+                <!-- Gold Zari Border Bottom -->
+                <div class="space-y-1.5">
+                  <div class="h-1.5 w-full bg-gold/60 rounded-full"></div>
+                  <div class="h-4 w-full rounded-sm opacity-90" style="background: repeating-linear-gradient(45deg, #E3C567 0px, #E3C567 4px, #8A283F 4px, #8A283F 8px);"></div>
+                </div>
+              </div>
+
+              <!-- Quick Feature Strip inside Hero Card -->
+              <div class="mt-4 flex items-center justify-between text-xs text-stone-200">
+                <span>Direct Weaver Sourcing</span>
+                <span class="text-gold-light font-semibold">No Login Needed to Browse</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST STRIP ==================== -->
+  <section class="bg-sand border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-charcoal">100% Authentic Handloom</p>
+            <p class="text-[11px] text-stone-500">Handpicked directly from master weavers</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-charcoal">Insured Pan-India Shipping</p>
+            <p class="text-[11px] text-stone-500">Carefully packed & dispatched within 24–48 hrs</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-charcoal">Direct WhatsApp Ordering</p>
+            <p class="text-[11px] text-stone-500">Instant availability check & personal assistance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATALOG & FILTER SECTION ==================== -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Setup / Empty / Connection Notice Banner -->
+    <div id="setupNoticeBanner" class="hidden mb-6 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 sm:p-5 text-amber-950 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <p id="setupNoticeTitle" class="text-xs sm:text-sm font-bold text-amber-900">
+            Supabase Public Key Needed
+          </p>
+          <p id="setupNoticeText" class="text-xs text-amber-800 leading-relaxed">
+            Open <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono">index.html</code> and replace <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono">PASTE_YOUR_SUPABASE_PUBLIC_KEY_HERE</code> with your Supabase Publishable / anon key to load your live cloud catalog.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="toggleLoginModal(true)"
+          class="self-start sm:self-center shrink-0 px-4 py-2 rounded-full bg-maroon hover:bg-maroon-dark text-ivory text-xs font-semibold transition-colors"
+        >
+          Admin Login
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Title -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <span class="text-xs uppercase tracking-[0.18em] text-maroon font-semibold">Live Boutique Lookbook</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-0.5">Explore Our Saree Collection</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-500">
+        Tap any saree to inspect weave details & send a pre-filled WhatsApp inquiry.
+      </p>
+    </div>
+
+    <!-- Filter & Search Control Box -->
+    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-4 sm:p-5 mb-7 space-y-4">
+      <!-- Top Row: Search + Price Range -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <!-- Search Input -->
+        <div class="md:col-span-8 relative">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by saree name, fabric, or product code (#BS-101)..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ivory/70 border border-stone-200 text-sm text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-maroon focus:bg-white transition-colors"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-charcoal text-xs font-bold"
+            aria-label="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Price Range Select -->
+        <div class="md:col-span-4">
+          <label for="priceFilter" class="sr-only">Filter by Price Range</label>
+          <select
+            id="priceFilter"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/70 border border-stone-200 text-sm text-charcoal font-medium focus:outline-none focus:border-maroon focus:bg-white transition-colors cursor-pointer"
+          >
+            <option value="All">Rate: All Price Ranges</option>
+            <option value="under-3000">Under ₹3,000</option>
+            <option value="3000-7000">₹3,000 – ₹7,000</option>
+            <option value="7000-15000">₹7,000 – ₹15,000</option>
+            <option value="above-15000">Above ₹15,000</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Second Row: Fabric Filter Pills (Horizontal Scroll on Mobile) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="fabricPillsContainer" role="group" aria-label="Filter by Fabric">
+        <button type="button" data-fabric="All" class="fabric-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-maroon text-ivory shadow-sm">
+          All
+        </button>
+      </div>
+
+      <!-- Third Row: Live Count, Hide Sold Out Toggle, Reset Button -->
+      <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <span id="resultCount" class="text-xs sm:text-sm font-semibold text-charcoal">
+            Loading sarees...
+          </span>
+          <button
+            type="button"
+            id="resetFiltersBtn"
+            onclick="resetAllFilters()"
+            class="hidden text-xs font-semibold text-maroon hover:underline flex items-center gap-1"
+          >
+            <span>↺ Reset filters</span>
+          </button>
+        </div>
+
+        <!-- Hide Sold Out Toggle Switch -->
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+          <span class="text-xs font-medium text-stone-600">Hide Sold Out</span>
+          <div class="relative">
+            <input type="checkbox" id="hideSoldOutToggle" class="sr-only peer" />
+            <div class="w-10 bg-stone-200 rounded-full peer peer-checked:bg-maroon transition-colors h-5"></div>
+            <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5"></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Loading Spinner while fetching from Supabase -->
+    <div id="catalogLoadingState" class="py-16 text-center">
+      <div class="w-10 h-10 border-4 border-maroon/20 border-t-maroon rounded-full animate-spin mx-auto"></div>
+      <p class="text-xs sm:text-sm text-stone-500 mt-3 font-medium">Loading live saree collection...</p>
+    </div>
+
+    <!-- ==================== SAREE CATALOG GRID ==================== -->
+    <div id="sareeGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+      <!-- Cards dynamically rendered via JavaScript -->
+    </div>
+
+    <!-- Empty State when no sarees match filters -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-stone-200">
+      <div class="w-14 h-14 rounded-full bg-sand text-maroon mx-auto flex items-center justify-center mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-charcoal">No matching sarees found</h3>
+      <p class="text-sm text-stone-500 mt-1 max-w-md mx-auto">
+        Try clearing a filter or ask us directly on WhatsApp—we often have newly arrived loom pieces ready to share!
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-5 py-2.5 rounded-full bg-maroon text-ivory text-xs font-semibold hover:bg-maroon-dark transition-colors"
+        >
+          Reset All Filters
+        </button>
+        <button
+          type="button"
+          onclick="openGeneralWhatsApp()"
+          class="px-5 py-2.5 rounded-full bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
+        >
+          Ask on WhatsApp
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== HOW TO ORDER SECTION ==================== -->
+  <section id="how-to-order" class="bg-sand/70 border-t border-stone-200 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.18em] text-maroon font-semibold">Simple & Personal</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">How Ordering Works</h2>
+        <p class="text-xs sm:text-sm text-stone-600 mt-2">
+          No customer login or complicated checkout needed. Every inquiry goes straight to our WhatsApp desk.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+          <span class="w-8 h-8 rounded-full bg-maroon text-gold-light font-serif font-bold text-lg flex items-center justify-center mb-4">1</span>
+          <h3 class="font-serif text-xl font-bold text-charcoal">Browse the Catalog</h3>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+            Filter by fabric or price, check real-time piece availability, and inspect weave details in the lookbook view.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+          <span class="w-8 h-8 rounded-full bg-maroon text-gold-light font-serif font-bold text-lg flex items-center justify-center mb-4">2</span>
+          <h3 class="font-serif text-xl font-bold text-charcoal">Tap Chat on WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+            Your selected saree's name, product code, and rate are automatically pre-filled into a WhatsApp message.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+          <span class="w-8 h-8 rounded-full bg-maroon text-gold-light font-serif font-bold text-lg flex items-center justify-center mb-4">3</span>
+          <h3 class="font-serif text-xl font-bold text-charcoal">Confirm & Dispatch</h3>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+            Our team confirms stock immediately in chat, coordinates your delivery address, and shares courier tracking.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-stone-300 py-10 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p id="footerBrandName" class="font-serif text-2xl font-bold text-ivory">Busi Silks</p>
+        <p class="text-xs text-stone-400 mt-1">Handpicked Indian Handloom & Heritage Sarees • Direct WhatsApp Storefront</p>
+      </div>
+      <div class="text-xs text-stone-400">
+        <p>WhatsApp Desk: <span id="footerPhoneDisplay" class="text-gold-light font-medium">+91 7901272235</span></p>
+        <p class="mt-1">Mon – Sun • 10:00 AM – 8:30 PM IST</p>
+      </div>
+        <div class="text-xs text-stone-400">
+        <p>Email/Colab: <span id="footerPhoneDisplay" class="text-gold-light font-medium">busi.silks@gmail.com</span></p>
+        <p class="mt-1">Mon – Sun • 10:00 AM – 8:30 PM IST</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAIL LOOKBOOK MODAL ==================== -->
+  <div
+    id="productModal"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalSareeTitle"
+  >
+    <div class="bg-ivory w-full max-w-4xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[94vh] flex flex-col animate-card">
+      <!-- Modal Top Header -->
+      <div class="px-5 py-3.5 bg-white border-b border-stone-200 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="modalSkuBadge" class="px-2.5 py-0.5 rounded-md bg-sand text-maroon font-mono text-xs font-bold">#BS-101</span>
+          <span id="modalStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">In Stock • 3 pcs</span>
+        </div>
+        <button
+          type="button"
+          onclick="closeProductModal()"
+          class="w-9 h-9 rounded-full bg-sand hover:bg-stone-200 text-charcoal flex items-center justify-center font-bold transition-colors"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="overflow-y-auto p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Left: Large Image / Woven Textile Artwork -->
+          <div class="md:col-span-5">
+            <div id="modalMainArtwork" class="aspect-[4/5] rounded-2xl overflow-hidden border border-stone-300/80 shadow-inner bg-stone-100 relative">
+              <!-- Rendered dynamically by JS (Uploaded Photo or SVG Fallback) -->
+            </div>
+          </div>
+
+          <!-- Right: Details, Specs Table & Direct WhatsApp Inquiry -->
+          <div class="md:col-span-7 flex flex-col justify-between space-y-5">
+            <div>
+              <p id="modalFabricTag" class="text-xs uppercase tracking-[0.16em] text-maroon font-semibold">Kanjeevaram</p>
+              <h3 id="modalSareeTitle" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1 leading-tight">
+                Royal Emerald Korvai Kanjeevaram
+              </h3>
+              <div id="modalPriceRow" class="mt-2 flex flex-wrap items-baseline gap-2.5">
+                <span id="modalSareePrice" class="text-2xl font-bold text-charcoal">₹11,499</span>
+                <span id="modalOriginalPrice" class="hidden text-base text-stone-400 line-through font-medium"></span>
+                <span id="modalDiscountBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold"></span>
+                <span class="text-xs text-stone-500">Insured Pan-India Shipping</span>
+              </div>
+              <p id="modalSareeDesc" class="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Handwoven in Kanchipuram with contrasting temple border and rich gold zari rudraksha motifs across the pallu.
+              </p>
+
+              <!-- Specs Table -->
+              <div class="mt-4 rounded-xl border border-stone-200 bg-white overflow-hidden text-xs">
+                <div class="grid grid-cols-3 border-b border-stone-100 px-3.5 py-2">
+                  <span class="text-stone-500 font-medium">Product Code</span>
+                  <span id="specSku" class="col-span-2 font-mono font-bold text-maroon">#BS-101</span>
+                </div>
+                <div class="grid grid-cols-3 border-b border-stone-100 px-3.5 py-2 bg-ivory/40">
+                  <span class="text-stone-500 font-medium">Fabric</span>
+                  <span id="specFabric" class="col-span-2 font-semibold text-charcoal">Kanjeevaram</span>
+                </div>
+                <div class="grid grid-cols-3 border-b border-stone-100 px-3.5 py-2">
+                  <span class="text-stone-500 font-medium">Availability</span>
+                  <span id="specStock" class="col-span-2 font-semibold text-emerald-700">Available (3 pieces in stock)</span>
+                </div>
+                <div class="grid grid-cols-3 px-3.5 py-2 bg-ivory/40">
+                  <span class="text-stone-500 font-medium">Dimensions</span>
+                  <span id="specDimensions" class="col-span-2 font-semibold text-charcoal">5.5m Saree + 0.8m Unstitched Blouse</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct WhatsApp Inquiry Box -->
+            <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-2xl p-4 space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Pre-Filled WhatsApp Inquiry</span>
+                  <button
+                    type="button"
+                    onclick="copyWhatsAppMessage()"
+                    class="text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 underline"
+                  >
+                    Copy Text
+                  </button>
+                </div>
+                <pre id="whatsappMessagePreview" class="text-xs font-sans whitespace-pre-wrap bg-white/95 border border-emerald-200 rounded-xl p-3 text-stone-700 leading-relaxed"></pre>
+              </div>
+
+              <a
+                id="whatsappOrderLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-900/10 transition-all active:scale-[0.99]"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.937 9.937 0 0 0 19.08 4.92 9.908 9.908 0 0 0 12.031 2zm5.822 14.262c-.246.693-1.434 1.326-1.992 1.408-.512.076-1.16.108-1.873-.118-.433-.138-.988-.321-1.699-.628-2.988-1.29-4.939-4.299-5.088-4.498-.149-.199-1.215-1.617-1.215-3.084 0-1.467.768-2.188 1.041-2.486.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.597.845 2.064.919 2.213.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.772 1.273 1.658 2.063 1.139 1.016 2.099 1.331 2.397 1.48.298.149.472.124.646-.075.174-.199.745-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.125.075.721-.171 1.414z"/>
+                </svg>
+                <span id="whatsappCtaText">Inquire / Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div
+    id="loginModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loginModalTitle"
+  >
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-card">
+      <div class="px-6 py-4 bg-maroon text-ivory flex items-center justify-between">
+        <div>
+          <h3 id="loginModalTitle" class="font-serif text-2xl font-bold">Seller Admin Login</h3>
+          <p class="text-xs text-gold-light">Sign in with your Supabase admin account</p>
+        </div>
+        <button
+          type="button"
+          onclick="toggleLoginModal(false)"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-ivory flex items-center justify-center text-sm font-bold"
+          aria-label="Close login modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div id="loginErrorMsg" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700 leading-relaxed">
+          Invalid email or password. Please try again.
+        </div>
+
+        <div>
+          <label for="adminEmail" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+            Admin Email
+          </label>
+          <input
+            type="email"
+            id="adminEmail"
+            required
+            placeholder="admin@busisilks.com"
+            autocomplete="email"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+          />
+        </div>
+
+        <div>
+          <label for="adminPassword" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+            Password
+          </label>
+          <input
+            type="password"
+            id="adminPassword"
+            required
+            placeholder="••••••••"
+            autocomplete="current-password"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="toggleLoginModal(false)"
+            class="px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-semibold text-stone-600 hover:bg-stone-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="loginSubmitBtn"
+            class="px-6 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2"
+          >
+            <span>Login to Cloud Dashboard</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PRODUCT MANAGER DRAWER / MODAL ==================== -->
+  <div
+    id="adminDrawer"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminDrawerTitle"
+  >
+    <div class="bg-ivory w-full max-w-6xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden h-full sm:h-auto sm:max-h-[92vh] flex flex-col animate-card">
+      <!-- Admin Header -->
+      <div class="px-5 sm:px-7 py-4 bg-maroon-dark text-ivory flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-400 text-charcoal text-[10px] font-bold uppercase tracking-wider">Cloud Connected</span>
+            <h3 id="adminDrawerTitle" class="font-serif text-2xl font-bold">Catalog & Cloud Inventory</h3>
+          </div>
+          <p class="text-xs text-stone-300 mt-0.5">
+            Signed in as <span id="adminLoggedInEmail" class="text-gold-light font-semibold">admin</span> • All changes publish live to every visitor.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="logoutAdmin()"
+            class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-ivory transition-colors"
+          >
+            Logout
+          </button>
+          <button
+            type="button"
+            onclick="toggleAdminDrawer(false)"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-ivory flex items-center justify-center text-sm font-bold"
+            aria-label="Close admin panel"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="px-5 sm:px-7 bg-white border-b border-stone-200 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <button
+          type="button"
+          data-admin-tab="inventory"
+          onclick="switchAdminTab('inventory')"
+          class="admin-tab active py-3.5 px-4 border-b-2 border-maroon text-maroon text-xs sm:text-sm font-bold whitespace-nowrap"
+        >
+          Live Inventory (<span id="adminTotalCount">0</span>)
+        </button>
+        <button
+          type="button"
+          data-admin-tab="add-product"
+          onclick="openAddNewSareeForm()"
+          class="admin-tab py-3.5 px-4 border-b-2 border-transparent text-stone-500 hover:text-charcoal text-xs sm:text-sm font-semibold whitespace-nowrap"
+        >
+          + Add / Edit Saree
+        </button>
+      </div>
+
+      <!-- Admin Error Banner -->
+      <div id="adminErrorBanner" class="hidden mx-5 sm:mx-7 mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-3 shrink-0">
+        <p id="adminErrorBannerText" class="text-xs font-semibold text-red-700"></p>
+        <button type="button" onclick="hideAdminError()" class="text-xs font-bold text-red-700 hover:text-red-900">✕</button>
+      </div>
+
+      <!-- Admin Scrollable Content -->
+      <div class="overflow-y-auto p-5 sm:p-7 flex-1">
+        <!-- TAB 1: LIVE INVENTORY LIST -->
+        <div id="adminTabInventory" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-serif text-xl font-bold text-charcoal">Manage Sarees & Stock</h4>
+              <p class="text-xs text-stone-500">Adjust piece counts, toggle Sold Out status, or edit pricing in real time.</p>
+            </div>
+            <button
+              type="button"
+              onclick="openAddNewSareeForm()"
+              class="px-4 py-2.5 rounded-full bg-maroon hover:bg-maroon-dark text-ivory text-xs font-semibold shadow-sm transition-colors"
+            >
+              + Add New Saree
+            </button>
+          </div>
+
+          <div id="adminProductList" class="space-y-3">
+            <!-- Admin product rows rendered dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 2: ADD / EDIT SAREE FORM -->
+        <div id="adminTabAddProduct" class="hidden max-w-3xl mx-auto">
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-xs">
+            <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-stone-100">
+              <h4 id="productFormHeading" class="font-serif text-2xl font-bold text-charcoal">
+                Add New Saree to Cloud Catalog
+              </h4>
+              <button
+                type="button"
+                id="cancelEditProductBtn"
+                onclick="resetProductForm(); switchAdminTab('inventory');"
+                class="hidden px-3.5 py-1.5 rounded-full bg-sand hover:bg-stone-200 text-charcoal text-xs font-semibold"
+              >
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="productEditorForm" onsubmit="saveProductForm(event)" class="space-y-4">
+              <input type="hidden" id="editProductId" value="" />
+
+              <!-- Saree Name & Product Code -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div class="sm:col-span-8">
+                  <label for="prodName" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Saree Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="prodName"
+                    required
+                    placeholder="e.g., Temple Border Dharmavaram Silk"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+                  />
+                </div>
+
+                <div class="sm:col-span-4">
+                  <label for="prodCode" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Product Code *
+                  </label>
+                  <input
+                    type="text"
+                    id="prodCode"
+                    required
+                    placeholder="#BS-101"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-mono text-sm text-charcoal focus:outline-none focus:border-maroon"
+                  />
+                </div>
+              </div>
+
+              <!-- Selling Rate & Original / MRP Price -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="prodPrice" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Selling Rate (₹) *
+                  </label>
+                  <input
+                    type="number"
+                    id="prodPrice"
+                    required
+                    min="1"
+                    step="1"
+                    placeholder="1800"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+                  />
+                </div>
+
+                <div>
+                  <label for="prodOriginalPrice" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Original / MRP Price (₹) <span class="normal-case font-normal text-stone-400">(Optional)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="prodOriginalPrice"
+                    min="1"
+                    step="1"
+                    placeholder="2200 (leave blank if no discount)"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+                  />
+                </div>
+              </div>
+
+              <!-- Fabric / Category & Number of Pieces -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="prodFabric" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Fabric / Category *
+                  </label>
+                  <select
+                    id="prodFabric"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal bg-white focus:outline-none focus:border-maroon"
+                  >
+                    <option value="Dharmavaram">Dharmavaram</option>
+                    <option value="Dharmavaram Semi Pattu">Dharmavaram Semi Pattu</option>
+                    <option value="Mysore Silk">Mysore Silk</option>
+                    <option value="Mysore Silk Butta">Mysore Silk Butta</option>
+                    <option value="Crushed Silk">Crushed Silk</option>
+                    <option value="Glitter Silk">Glitter Silk</option>
+                    <option value="Kanjeevaram">Kanjeevaram</option>
+                    <option value="Banarasi">Banarasi</option>
+                    <option value="Tussar">Tussar</option>
+                    <option value="Linen">Linen</option>
+                    <option value="Organza">Organza</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="prodPieces" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Number of Pieces *
+                  </label>
+                  <input
+                    type="number"
+                    id="prodPieces"
+                    required
+                    min="0"
+                    step="1"
+                    value="1"
+                    oninput="syncStatusWithPieces()"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+                  />
+                </div>
+              </div>
+
+              <!-- Custom Fabric / Category Input (Revealed when "Others" is selected) -->
+              <div id="customFabricWrapper" class="hidden transition-all duration-200">
+                <label for="prodCustomFabric" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">
+                  Specify Fabric / Category Type *
+                </label>
+                <input
+                  type="text"
+                  id="prodCustomFabric"
+                  placeholder="e.g., Gadwal Silk, Pochampally Ikat, Soft Silk"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-maroon/40 bg-ivory/60 text-sm text-charcoal focus:outline-none focus:border-maroon focus:bg-white transition-colors"
+                />
+              </div>
+
+              <!-- Dimensions & Status Selector -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                <div>
+                  <label for="prodDimensions" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Dimensions
+                  </label>
+                  <input
+                    type="text"
+                    id="prodDimensions"
+                    value="5.5m Saree + 0.8m Unstitched Blouse"
+                    placeholder="e.g., 2.9m Lehenga + 1m Blouse"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+                  />
+                </div>
+
+                <div>
+                  <label for="prodStatus" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Availability Status
+                  </label>
+                  <select
+                    id="prodStatus"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal bg-white focus:outline-none focus:border-maroon"
+                  >
+                    <option value="available">Available (In Stock)</option>
+                    <option value="sold_out">Sold Out</option>
+                  </select>
+                  <p class="text-[11px] text-stone-500 mt-1">
+                    Tip: Setting Number of Pieces to <strong>0</strong> automatically sets Status to <strong>Sold Out</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Image Upload to Supabase Storage OR Direct Image URL -->
+              <div class="p-4 rounded-2xl bg-ivory border border-stone-200 space-y-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700">
+                  Saree Photo (Uploads directly to Supabase Storage <code class="bg-white px-1 rounded">saree-images</code>)
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div class="sm:col-span-8 space-y-2.5">
+                    <input
+                      type="file"
+                      id="prodImageFile"
+                      accept="image/*"
+                      onchange="handleImageFileSelection(event)"
+                      class="block w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-maroon file:text-ivory hover:file:bg-maroon-dark cursor-pointer"
+                    />
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] text-stone-400 font-semibold uppercase">OR</span>
+                      <input
+                        type="url"
+                        id="prodImageUrl"
+                        placeholder="https://example.com/saree-photo.jpg"
+                        oninput="handleImageUrlInput(event)"
+                        class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs text-charcoal focus:outline-none focus:border-maroon"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Live Image Thumbnail Preview -->
+                  <div class="sm:col-span-4 flex flex-col items-center">
+                    <div id="formImagePreviewBox" class="w-24 h-30 aspect-[4/5] rounded-xl border border-stone-300 bg-white overflow-hidden flex items-center justify-center text-[10px] text-stone-400 text-center p-1">
+                      Woven SVG Default
+                    </div>
+                    <button
+                      type="button"
+                      id="clearUploadedImageBtn"
+                      onclick="clearFormImage()"
+                      class="hidden mt-1.5 text-[11px] text-maroon hover:underline font-medium"
+                    >
+                      Remove Photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description / Weave Details -->
+              <div>
+                <label for="prodDesc" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                  Weave & Saree Description
+                </label>
+                <textarea
+                  id="prodDesc"
+                  rows="3"
+                  placeholder="Describe zari border, pallu design, blouse piece inclusion, and wash care..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-maroon"
+                ></textarea>
+              </div>
+
+              <div class="pt-2 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onclick="switchAdminTab('inventory')"
+                  class="px-5 py-2.5 rounded-xl border border-stone-200 text-xs font-semibold text-stone-600 hover:bg-stone-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  id="submitProductBtn"
+                  class="px-6 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-semibold shadow-sm transition-colors inline-flex items-center gap-2"
+                >
+                  <span>Publish Saree Live</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-semibold shadow-xl border border-stone-700">
+      Saved!
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC (SUPABASE INTEGRATED) ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * STORE & SUPABASE CONFIGURATION
+     * Paste your Supabase Publishable / anon public key and WhatsApp number below.
+     * ============================================================================
+     */
+    const SUPABASE_URL = 'https://vflcxxfdkvdocvbnrswn.supabase.co';
+    const SUPABASE_PUBLIC_KEY = 'sb_publishable_5bEmbl913r-4bwDFLSEIvA_e2D7w9dD';
+    const WHATSAPP_NUMBER = '917901272325';
+    const STORE_NAME = 'Busi Silks';
+    const STORAGE_BUCKET = 'saree-images';
+    const DEFAULT_DIMENSIONS = '5.5m Saree + 0.8m Unstitched Blouse';
+
+    const STANDARD_FABRICS = [
+      'Dharmavaram',
+      'Dharmavaram Semi Pattu',
+      'Mysore Silk',
+      'Mysore Silk Butta',
+      'Crushed Silk',
+      'Glitter Silk',
+      'Kanjeevaram',
+      'Banarasi',
+      'Tussar',
+      'Linen',
+      'Organza',
+      'Cotton',
+    ];
+
+    /**
+     * Initialize Supabase Client
+     */
+    const isSupabaseConfigured =
+      SUPABASE_URL.startsWith('http') &&
+      SUPABASE_PUBLIC_KEY &&
+      SUPABASE_PUBLIC_KEY !== 'PASTE_YOUR_SUPABASE_PUBLIC_KEY_HERE';
+
+    const supabaseClient = isSupabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY)
+      : null;
+
+    /**
+     * Application Runtime State
+     */
+    let sareeCatalog = [];
+    let currentAdminUser = null;
+    let activeModalSaree = null;
+    let pendingUploadBlob = null;
+    let pendingUploadFilename = null;
+
+    const filterState = {
+      search: '',
+      fabric: 'All',
+      price: 'All',
+      hideSoldOut: false,
+    };
+
+    /**
+     * Defensive DOM Helpers (prevents null reference errors on any element)
+     */
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setHtml(id, html) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    }
+
+    function setValue(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.value = value;
+    }
+
+    function toggleHidden(id, shouldHide) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', Boolean(shouldHide));
+    }
+
+    /**
+     * Helper: Escape HTML to prevent XSS on user-entered fields
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Helper: Format Indian Rupees
+     */
+    function formatINR(amount) {
+      const num = Number(amount) || 0;
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    /**
+     * Helper: Compute Discount Details (when original_price > price)
+     */
+    function getDiscountInfo(saree) {
+      const sellingPrice = Number(saree.price) || 0;
+      const originalPrice = Number(saree.original_price) || 0;
+      if (originalPrice > sellingPrice && sellingPrice > 0) {
+        const discountPercent = Math.round(((originalPrice - sellingPrice) / originalPrice) * 100);
+        return {
+          hasDiscount: true,
+          sellingPrice,
+          originalPrice,
+          discountPercent,
+        };
+      }
+      return {
+        hasDiscount: false,
+        sellingPrice,
+        originalPrice: 0,
+        discountPercent: 0,
+      };
+    }
+
+    /**
+     * Helper: Determine if a saree is Sold Out
+     */
+    function isSareeSoldOut(saree) {
+      return saree.status === 'sold_out' || Number(saree.pieces) <= 0;
+    }
+
+    /**
+     * Helper: Deterministic Boutique Color Palette for Woven SVG Fallback
+     */
+    function getPaletteForFabric(fabric) {
+      const key = (fabric || '').toLowerCase();
+      if (key.includes('dharmavaram')) return { primary: '#7A162C', accent: '#E3C567', border: '#D4AF37' };
+      if (key.includes('mysore')) return { primary: '#1E4D3B', accent: '#E3C567', border: '#C59B27' };
+      if (key.includes('crushed') || key.includes('glitter')) return { primary: '#4A1D54', accent: '#F3D77F', border: '#D4AF37' };
+      if (key.includes('kanjeevaram')) return { primary: '#6B1D2F', accent: '#E3C567', border: '#C59B27' };
+      if (key.includes('banarasi')) return { primary: '#8C1D24', accent: '#F1D279', border: '#D4AF37' };
+      if (key.includes('tussar')) return { primary: '#9C5E22', accent: '#F6E2B3', border: '#C59B27' };
+      if (key.includes('linen') || key.includes('cotton')) return { primary: '#2F4858', accent: '#E8D8B5', border: '#B89B5E' };
+      return { primary: '#5E2129', accent: '#E3C567', border: '#C59B27' };
+    }
+
+    /**
+     * Helper: Render Saree Photo OR Artistic Woven Textile SVG
+     */
+    function renderSareeVisualMarkup(saree) {
+      if (saree.image_url) {
+        return `
+          <img
+            src="${escapeHtml(saree.image_url)}"
+            alt="${escapeHtml(saree.name)}"
+            loading="lazy"
+            onerror="this.onerror=null; this.parentElement.innerHTML = buildFallbackWovenSvg('${escapeHtml(saree.fabric)}', '${escapeHtml(saree.code)}');"
+            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          />
+        `;
+      }
+      return buildFallbackWovenSvg(saree.fabric, saree.code);
+    }
+
+    function buildFallbackWovenSvg(fabric, code) {
+      const p = getPaletteForFabric(fabric);
+      return `
+        <div class="w-full h-full flex flex-col justify-between p-4 select-none relative overflow-hidden"
+             style="background: radial-gradient(circle at 25% 20%, ${p.primary} 0%, #240B12 100%);">
+          <div class="h-2.5 w-full rounded-xs opacity-85" style="background: repeating-linear-gradient(90deg, ${p.accent} 0px, ${p.accent} 5px, transparent 5px, transparent 9px);"></div>
+          <div class="my-auto text-center px-2">
+            <div class="w-11 h-11 mx-auto mb-2 rounded-full border flex items-center justify-center" style="border-color: ${p.accent}66; color: ${p.accent};">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3L21 12L12 21L3 12L12 3Z"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </div>
+            <p class="font-serif italic text-xs tracking-wide" style="color: ${p.accent};">${escapeHtml(fabric || 'Handloom Silk')}</p>
+            <p class="font-mono text-[11px] text-white/75 mt-1">${escapeHtml(code || '')}</p>
+          </div>
+          <div class="h-3 w-full rounded-xs opacity-85" style="background: repeating-linear-gradient(45deg, ${p.accent} 0px, ${p.accent} 4px, transparent 4px, transparent 8px);"></div>
+        </div>
+      `;
+    }
+
+    /**
+     * Initialize Branding & Fetch Live Catalog on Page Load
+     */
+    async function initApp() {
+      setText('headerBrandName', STORE_NAME);
+      setText('footerBrandName', STORE_NAME);
+      setText('footerPhoneDisplay', '+' + WHATSAPP_NUMBER.replace(/^(\d{2})(\d{5})(\d{5})$/, '$1 $2 $3'));
+
+      if (!supabaseClient) {
+        toggleHidden('setupNoticeBanner', false);
+        toggleHidden('catalogLoadingState', true);
+        renderFabricPills();
+        renderCatalog();
+        return;
+      }
+
+      try {
+        const { data } = await supabaseClient.auth.getSession();
+        if (data && data.session && data.session.user) {
+          setAuthenticatedAdmin(data.session.user);
+        }
+      } catch (err) {
+        console.warn('Auth session check skipped:', err);
+      }
+
+      await fetchProductsFromSupabase();
+    }
+
+    /**
+     * Fetch Products Table from Supabase
+     */
+    async function fetchProductsFromSupabase() {
+      if (!supabaseClient) return;
+
+      toggleHidden('catalogLoadingState', false);
+      try {
+        const { data, error } = await supabaseClient
+          .from('products')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        sareeCatalog = Array.isArray(data) ? data : [];
+
+        if (sareeCatalog.length === 0) {
+          setText('setupNoticeTitle', 'Your Cloud Catalog is Ready (0 Sarees Added Yet)');
+          setText(
+            'setupNoticeText',
+            'Log in via Admin Login in the top bar to upload your first saree photo, rate, product code, and piece count.'
+          );
+          toggleHidden('setupNoticeBanner', false);
+        } else {
+          toggleHidden('setupNoticeBanner', true);
+        }
+      } catch (err) {
+        console.error('Error loading products:', err);
+        setText('setupNoticeTitle', 'Could Not Load Products from Supabase');
+        setText('setupNoticeText', err.message || 'Check your Supabase URL, Public Key, and RLS policies.');
+        toggleHidden('setupNoticeBanner', false);
+      } finally {
+        toggleHidden('catalogLoadingState', true);
+        renderFabricPills();
+        renderCatalog();
+        if (currentAdminUser) {
+          renderAdminInventory();
+        }
+      }
+    }
+
+    /**
+     * Dynamically render Storefront Fabric Filter Pills (Standard + any Custom Fabrics in DB)
+     */
+    function renderFabricPills() {
+      const container = document.getElementById('fabricPillsContainer');
+      if (!container) return;
+
+      const customFabrics = [];
+      sareeCatalog.forEach((saree) => {
+        const fab = (saree.fabric || '').trim();
+        if (fab && !STANDARD_FABRICS.includes(fab) && !customFabrics.includes(fab)) {
+          customFabrics.push(fab);
+        }
+      });
+
+      const allPills = ['All', ...STANDARD_FABRICS, ...customFabrics];
+      if (!allPills.includes(filterState.fabric)) {
+        filterState.fabric = 'All';
+      }
+
+      container.innerHTML = allPills
+        .map((fabricName) => {
+          const isActive = filterState.fabric === fabricName;
+          const classes = isActive
+            ? 'fabric-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-maroon text-ivory shadow-sm'
+            : 'fabric-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-sand text-stone-700 hover:bg-stone-200';
+          return `<button type="button" data-fabric="${escapeHtml(fabricName)}" onclick="selectFabricFilter('${escapeHtml(fabricName).replace(/'/g, "\\'")}')" class="${classes}">${escapeHtml(fabricName)}</button>`;
+        })
+        .join('');
+    }
+
+    function selectFabricFilter(selectedFabric) {
+      filterState.fabric = selectedFabric;
+      setActiveFabricPill(selectedFabric);
+      renderCatalog();
+    }
+
+    /**
+     * Render Public Storefront Saree Grid
+     */
+    function renderCatalog() {
+      const grid = document.getElementById('sareeGrid');
+      if (!grid) return;
+
+      const query = filterState.search.trim().toLowerCase();
+      const hasActiveFilter =
+        query !== '' ||
+        filterState.fabric !== 'All' ||
+        filterState.price !== 'All' ||
+        filterState.hideSoldOut;
+
+      toggleHidden('resetFiltersBtn', !hasActiveFilter);
+
+      const filtered = sareeCatalog.filter((saree) => {
+        const soldOut = isSareeSoldOut(saree);
+        if (filterState.hideSoldOut && soldOut) return false;
+
+        if (filterState.fabric !== 'All' && (saree.fabric || '').trim() !== filterState.fabric) {
+          return false;
+        }
+
+        const price = Number(saree.price) || 0;
+        if (filterState.price === 'under-3000' && price >= 3000) return false;
+        if (filterState.price === '3000-7000' && (price < 3000 || price > 7000)) return false;
+        if (filterState.price === '7000-15000' && (price < 7000 || price > 15000)) return false;
+        if (filterState.price === 'above-15000' && price <= 15000) return false;
+
+        if (query) {
+          const hay = `${saree.name} ${saree.code} ${saree.fabric} ${saree.description || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      setText('resultCount', `Showing ${filtered.length} ${filtered.length === 1 ? 'saree' : 'sarees'}`);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        toggleHidden('emptyState', false);
+        return;
+      }
+
+      toggleHidden('emptyState', true);
+      grid.innerHTML = filtered
+        .map((saree) => {
+          const soldOut = isSareeSoldOut(saree);
+          const pieces = Math.max(0, Number(saree.pieces) || 0);
+          const discount = getDiscountInfo(saree);
+
+          const stockBadge = soldOut
+            ? `<span class="px-2.5 py-1 rounded-full bg-charcoal/85 text-white text-[10px] sm:text-xs font-semibold tracking-wide">Sold Out</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-emerald-900/90 text-emerald-50 text-[10px] sm:text-xs font-semibold tracking-wide">In Stock • ${pieces} ${pieces === 1 ? 'pc' : 'pcs'}</span>`;
+
+          const discountRibbon =
+            discount.hasDiscount && !soldOut
+              ? `<span class="px-2 py-0.5 rounded-md bg-amber-400 text-charcoal text-[10px] sm:text-xs font-extrabold tracking-wide shadow-xs">${discount.discountPercent}% OFF</span>`
+              : '';
+
+          const priceHtml = discount.hasDiscount
+            ? `<div class="mt-1.5 flex flex-wrap items-baseline gap-1.5">
+                 <span class="text-sm sm:text-base font-bold text-charcoal">${formatINR(discount.sellingPrice)}</span>
+                 <span class="text-xs text-stone-400 line-through">${formatINR(discount.originalPrice)}</span>
+                 <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">${discount.discountPercent}% OFF</span>
+               </div>`
+            : `<p class="text-sm sm:text-base font-bold text-charcoal mt-1.5">
+                 ${formatINR(discount.sellingPrice)}
+               </p>`;
+
+          const directWaHref = buildWhatsAppUrl(saree);
+
+          return `
+            <article class="group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col animate-card ${soldOut ? 'opacity-85' : ''}">
+              <!-- Image Container -->
+              <div onclick="openProductModal('${escapeHtml(saree.id)}')" class="relative aspect-[4/5] bg-stone-100 overflow-hidden cursor-pointer">
+                ${renderSareeVisualMarkup(saree)}
+
+                <!-- Top Badges -->
+                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-1.5 pointer-events-none">
+                  <div class="flex flex-col items-start gap-1">
+                    <span class="px-2 py-0.5 rounded-md bg-white/95 backdrop-blur-xs text-maroon font-mono text-[10px] sm:text-xs font-bold shadow-xs">
+                      ${escapeHtml(saree.code)}
+                    </span>
+                    ${discountRibbon}
+                  </div>
+                  ${stockBadge}
+                </div>
+              </div>
+
+              <!-- Card Details -->
+              <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div onclick="openProductModal('${escapeHtml(saree.id)}')" class="cursor-pointer">
+                  <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-maroon font-semibold block">
+                    ${escapeHtml(saree.fabric)}
+                  </span>
+                  <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal leading-snug mt-0.5 line-clamp-2 group-hover:text-maroon transition-colors">
+                    ${escapeHtml(saree.name)}
+                  </h3>
+                  ${priceHtml}
+                </div>
+
+                <!-- Card Action Buttons -->
+                <div class="pt-1 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openProductModal('${escapeHtml(saree.id)}')"
+                    class="flex-1 py-2 px-2.5 rounded-xl bg-sand hover:bg-stone-200/80 text-charcoal text-xs font-semibold transition-colors text-center"
+                  >
+                    Details
+                  </button>
+                  <a
+                    href="${directWaHref}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 py-2 px-2.5 rounded-xl ${soldOut ? 'bg-stone-700 hover:bg-stone-800' : 'bg-emerald-700 hover:bg-emerald-800'} text-white text-xs font-semibold transition-colors text-center inline-flex items-center justify-center gap-1"
+                    title="Inquire on WhatsApp"
+                  >
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Filter Event Listeners
+     */
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      filterState.search = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !e.target.value);
+      renderCatalog();
+    });
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterState.search = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCatalog();
+    }
+
+    document.getElementById('priceFilter').addEventListener('change', (e) => {
+      filterState.price = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('hideSoldOutToggle').addEventListener('change', (e) => {
+      filterState.hideSoldOut = e.target.checked;
+      renderCatalog();
+    });
+
+    function setActiveFabricPill(fabricName) {
+      document.querySelectorAll('.fabric-pill').forEach((pill) => {
+        const isMatch = pill.getAttribute('data-fabric') === fabricName;
+        pill.className = isMatch
+          ? 'fabric-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-maroon text-ivory shadow-sm'
+          : 'fabric-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-sand text-stone-700 hover:bg-stone-200';
+      });
+    }
+
+    function quickFilterFabric(fabricName) {
+      filterState.fabric = fabricName;
+      setActiveFabricPill(fabricName);
+      renderCatalog();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      filterState.search = '';
+      filterState.fabric = 'All';
+      filterState.price = 'All';
+      filterState.hideSoldOut = false;
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('priceFilter').value = 'All';
+      document.getElementById('hideSoldOutToggle').checked = false;
+      setActiveFabricPill('All');
+      renderCatalog();
+    }
+
+    /**
+     * ============================================================================
+     * WHATSAPP MESSAGE & URL BUILDERS
+     * ============================================================================
+     */
+    function buildWhatsAppMessageText(saree) {
+      const soldOut = isSareeSoldOut(saree);
+      const discount = getDiscountInfo(saree);
+      const intro = soldOut
+        ? `Hi ${STORE_NAME}! I saw this saree in your catalog (currently marked Sold Out) and wanted to check if a similar weave or restock is available:`
+        : `Hi ${STORE_NAME}! I'm interested in ordering this saree from your catalog:`;
+
+      const rateLine = discount.hasDiscount
+        ? `• Rate: ${formatINR(discount.sellingPrice)} (Offer Price • MRP ${formatINR(discount.originalPrice)})`
+        : `• Rate: ${formatINR(discount.sellingPrice)}`;
+
+      return [
+        intro,
+        ``,
+        `• Saree: ${saree.name}`,
+        `• Code: ${saree.code}`,
+        `• Fabric: ${saree.fabric}`,
+        rateLine,
+        ``,
+        `Could you please confirm availability and share further details?`,
+      ].join('\n');
+    }
+
+    function buildWhatsAppUrl(saree) {
+      const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+      const text = encodeURIComponent(buildWhatsAppMessageText(saree));
+      return `https://wa.me/${cleanPhone}?text=${text}`;
+    }
+
+    function openGeneralWhatsApp() {
+      const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+      const msg = encodeURIComponent(`Hi ${STORE_NAME}! I'm browsing your online saree lookbook and would love some assistance.`);
+      window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * ============================================================================
+     * PRODUCT DETAIL MODAL LOGIC
+     * ============================================================================
+     */
+    function openProductModal(id) {
+      const saree = sareeCatalog.find((item) => String(item.id) === String(id));
+      if (!saree) return;
+
+      activeModalSaree = saree;
+      const soldOut = isSareeSoldOut(saree);
+      const pieces = Math.max(0, Number(saree.pieces) || 0);
+      const discount = getDiscountInfo(saree);
+      const dimensionsText = (saree.dimensions || '').trim() || DEFAULT_DIMENSIONS;
+
+      setText('modalSkuBadge', saree.code);
+      const statusBadge = document.getElementById('modalStatusBadge');
+      if (statusBadge) {
+        if (soldOut) {
+          statusBadge.textContent = 'Sold Out';
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-200 text-stone-700';
+        } else {
+          statusBadge.textContent = `In Stock • ${pieces} ${pieces === 1 ? 'pc' : 'pcs'}`;
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        }
+      }
+
+      setHtml('modalMainArtwork', renderSareeVisualMarkup(saree));
+      setText('modalFabricTag', saree.fabric);
+      setText('modalSareeTitle', saree.name);
+      setText('modalSareePrice', formatINR(discount.sellingPrice));
+
+      if (discount.hasDiscount) {
+        setText('modalOriginalPrice', formatINR(discount.originalPrice));
+        toggleHidden('modalOriginalPrice', false);
+        setText('modalDiscountBadge', `${discount.discountPercent}% OFF`);
+        toggleHidden('modalDiscountBadge', false);
+      } else {
+        toggleHidden('modalOriginalPrice', true);
+        toggleHidden('modalDiscountBadge', true);
+      }
+
+      setText(
+        'modalSareeDesc',
+        saree.description || 'Handcrafted heritage weave finished with traditional zari detailing and matching unstitched blouse piece.'
+      );
+
+      setText('specSku', saree.code);
+      setText('specFabric', saree.fabric);
+      setText('specDimensions', dimensionsText);
+      const specStock = document.getElementById('specStock');
+      if (specStock) {
+        if (soldOut) {
+          specStock.textContent = 'Sold Out (Ask on WhatsApp for restock)';
+          specStock.className = 'col-span-2 font-semibold text-stone-500';
+        } else {
+          specStock.textContent = `Available (${pieces} ${pieces === 1 ? 'piece' : 'pieces'} in stock)`;
+          specStock.className = 'col-span-2 font-semibold text-emerald-700';
+        }
+      }
+
+      setText('whatsappMessagePreview', buildWhatsAppMessageText(saree));
+      const orderLink = document.getElementById('whatsappOrderLink');
+      if (orderLink) orderLink.href = buildWhatsAppUrl(saree);
+      setText('whatsappCtaText', soldOut ? 'Ask About Restock on WhatsApp' : 'Inquire / Order on WhatsApp');
+
+      const modal = document.getElementById('productModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      activeModalSaree = null;
+    }
+
+    function copyWhatsAppMessage() {
+      const text = document.getElementById('whatsappMessagePreview').textContent;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Inquiry message copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /**
+     * ============================================================================
+     * SUPABASE ADMIN AUTHENTICATION
+     * ============================================================================
+     */
+    function toggleLoginModal(show) {
+      const modal = document.getElementById('loginModal');
+      const errEl = document.getElementById('loginErrorMsg');
+      errEl.classList.add('hidden');
+
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('adminEmail').focus(), 50);
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('loginErrorMsg');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+
+      if (!supabaseClient) {
+        errEl.textContent = 'Supabase Public Key is not configured yet in index.html.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Signing in...</span>';
+      errEl.classList.add('hidden');
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        setAuthenticatedAdmin(data.user);
+        toggleLoginModal(false);
+        toggleAdminDrawer(true);
+        showToast('Signed in to Cloud Admin Panel');
+      } catch (err) {
+        errEl.textContent = err.message || 'Invalid admin email or password.';
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Login to Cloud Dashboard</span>';
+      }
+    }
+
+    function setAuthenticatedAdmin(user) {
+      currentAdminUser = user;
+      toggleHidden('navAdminLoginBtn', true);
+      const controls = document.getElementById('navAdminControls');
+      if (controls) {
+        controls.classList.remove('hidden');
+        controls.classList.add('flex');
+      }
+      setText('adminLoggedInEmail', user.email || 'Admin');
+      renderAdminInventory();
+    }
+
+    async function logoutAdmin() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      currentAdminUser = null;
+      toggleHidden('navAdminLoginBtn', false);
+      const controls = document.getElementById('navAdminControls');
+      if (controls) {
+        controls.classList.add('hidden');
+        controls.classList.remove('flex');
+      }
+      toggleAdminDrawer(false);
+      showToast('Logged out of Admin Panel');
+    }
+
+    /**
+     * ============================================================================
+     * ADMIN DRAWER & CLOUD INVENTORY MANAGEMENT
+     * ============================================================================
+     */
+    function toggleAdminDrawer(show) {
+      const drawer = document.getElementById('adminDrawer');
+      if (!drawer) return;
+      if (show) {
+        if (!currentAdminUser) {
+          toggleLoginModal(true);
+          return;
+        }
+        hideAdminError();
+        renderAdminInventory();
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-admin-tab') === tabName;
+        btn.className = active
+          ? 'admin-tab active py-3.5 px-4 border-b-2 border-maroon text-maroon text-xs sm:text-sm font-bold whitespace-nowrap'
+          : 'admin-tab py-3.5 px-4 border-b-2 border-transparent text-stone-500 hover:text-charcoal text-xs sm:text-sm font-semibold whitespace-nowrap';
+      });
+
+      toggleHidden('adminTabInventory', tabName !== 'inventory');
+      toggleHidden('adminTabAddProduct', tabName !== 'add-product');
+    }
+
+    function showAdminError(msg) {
+      setText('adminErrorBannerText', msg);
+      toggleHidden('adminErrorBanner', false);
+    }
+
+    function hideAdminError() {
+      toggleHidden('adminErrorBanner', true);
+    }
+
+    function renderAdminInventory() {
+      const listContainer = document.getElementById('adminProductList');
+      setText('adminTotalCount', sareeCatalog.length);
+      if (!listContainer) return;
+
+      if (sareeCatalog.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center">
+            <p class="font-serif text-xl font-bold text-charcoal">No sarees in your cloud database yet</p>
+            <p class="text-xs text-stone-500 mt-1">Click "+ Add New Saree" to publish your first product.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = sareeCatalog
+        .map((saree) => {
+          const soldOut = isSareeSoldOut(saree);
+          const pieces = Math.max(0, Number(saree.pieces) || 0);
+          const discount = getDiscountInfo(saree);
+
+          const adminPriceHtml = discount.hasDiscount
+            ? `<p class="text-xs sm:text-sm font-bold text-maroon flex flex-wrap items-center gap-1.5">
+                 <span>${formatINR(discount.sellingPrice)}</span>
+                 <span class="text-xs text-stone-400 line-through font-normal">${formatINR(discount.originalPrice)}</span>
+                 <span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${discount.discountPercent}% OFF</span>
+               </p>`
+            : `<p class="text-xs sm:text-sm font-bold text-maroon">${formatINR(discount.sellingPrice)}</p>`;
+
+          return `
+            <div class="bg-white rounded-2xl border border-stone-200 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-14 h-18 aspect-[4/5] rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0">
+                  ${renderSareeVisualMarkup(saree)}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-sand text-maroon font-mono text-[11px] font-bold">${escapeHtml(saree.code)}</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">${escapeHtml(saree.fabric)}</span>
+                  </div>
+                  <h5 class="font-serif text-base sm:text-lg font-bold text-charcoal truncate mt-0.5">${escapeHtml(saree.name)}</h5>
+                  ${adminPriceHtml}
+                </div>
+              </div>
+
+              <!-- Quick Inventory & Status Actions -->
+              <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100">
+                <!-- Piece Counter Stepper -->
+                <div class="inline-flex items-center rounded-xl border border-stone-200 bg-ivory overflow-hidden">
+                  <button
+                    type="button"
+                    onclick="adjustProductPieces('${escapeHtml(saree.id)}', -1)"
+                    class="w-8 h-8 flex items-center justify-center text-charcoal hover:bg-stone-200 font-bold text-sm"
+                    title="Decrease piece count"
+                  >
+                    −
+                  </button>
+                  <span class="px-2.5 text-xs font-bold text-charcoal min-w-[54px] text-center">${pieces} pcs</span>
+                  <button
+                    type="button"
+                    onclick="adjustProductPieces('${escapeHtml(saree.id)}', 1)"
+                    class="w-8 h-8 flex items-center justify-center text-charcoal hover:bg-stone-200 font-bold text-sm"
+                    title="Increase piece count"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <!-- Toggle Available / Sold Out -->
+                <button
+                  type="button"
+                  onclick="toggleProductStatus('${escapeHtml(saree.id)}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                    soldOut
+                      ? 'bg-stone-200 text-stone-800 hover:bg-emerald-100 hover:text-emerald-800'
+                      : 'bg-emerald-100 text-emerald-800 hover:bg-stone-200 hover:text-stone-800'
+                  }"
+                  title="Click to toggle status"
+                >
+                  ${soldOut ? 'Sold Out' : 'Available'}
+                </button>
+
+                <!-- Edit Button -->
+                <button
+                  type="button"
+                  onclick="startEditSaree('${escapeHtml(saree.id)}')"
+                  class="px-3 py-1.5 rounded-xl bg-sand hover:bg-stone-200 text-charcoal text-xs font-semibold"
+                >
+                  Edit
+                </button>
+
+                <!-- Delete Button -->
+                <button
+                  type="button"
+                  onclick="deleteProduct('${escapeHtml(saree.id)}')"
+                  class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold"
+                  title="Delete saree"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function adjustProductPieces(id, delta) {
+      const saree = sareeCatalog.find((s) => String(s.id) === String(id));
+      if (!saree || !supabaseClient) return;
+
+      const newPieces = Math.max(0, (Number(saree.pieces) || 0) + delta);
+      const newStatus = newPieces === 0 ? 'sold_out' : 'available';
+
+      try {
+        const { error } = await supabaseClient
+          .from('products')
+          .update({ pieces: newPieces, status: newStatus })
+          .eq('id', id);
+
+        if (error) throw error;
+        saree.pieces = newPieces;
+        saree.status = newStatus;
+        renderAdminInventory();
+        renderCatalog();
+        showToast(`Updated ${saree.code} stock to ${newPieces} pcs`);
+      } catch (err) {
+        showAdminError(err.message || 'Could not update piece count.');
+      }
+    }
+
+    async function toggleProductStatus(id) {
+      const saree = sareeCatalog.find((s) => String(s.id) === String(id));
+      if (!saree || !supabaseClient) return;
+
+      const currentlySoldOut = isSareeSoldOut(saree);
+      const newStatus = currentlySoldOut ? 'available' : 'sold_out';
+      const newPieces = currentlySoldOut && Number(saree.pieces) <= 0 ? 1 : Number(saree.pieces);
+
+      try {
+        const { error } = await supabaseClient
+          .from('products')
+          .update({ status: newStatus, pieces: newPieces })
+          .eq('id', id);
+
+        if (error) throw error;
+        saree.status = newStatus;
+        saree.pieces = newPieces;
+        renderAdminInventory();
+        renderCatalog();
+        showToast(`Marked ${saree.code} as ${newStatus === 'available' ? 'Available' : 'Sold Out'}`);
+      } catch (err) {
+        showAdminError(err.message || 'Could not update availability status.');
+      }
+    }
+
+    async function deleteProduct(id) {
+      const saree = sareeCatalog.find((s) => String(s.id) === String(id));
+      if (!saree || !supabaseClient) return;
+
+      try {
+        const { error } = await supabaseClient.from('products').delete().eq('id', id);
+        if (error) throw error;
+
+        sareeCatalog = sareeCatalog.filter((s) => String(s.id) !== String(id));
+        renderAdminInventory();
+        renderFabricPills();
+        renderCatalog();
+        showToast(`Deleted ${saree.code}`);
+      } catch (err) {
+        showAdminError(err.message || 'Could not delete product.');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * ADD / EDIT PRODUCT FORM & SUPABASE IMAGE UPLOAD
+     * ============================================================================
+     */
+    function openAddNewSareeForm() {
+      resetProductForm();
+      const nextNum = 101 + sareeCatalog.length;
+      setValue('prodCode', `#BS-${nextNum}`);
+      switchAdminTab('add-product');
+    }
+
+    function handleFabricDropdownChange() {
+      const selectEl = document.getElementById('prodFabric');
+      const customWrapper = document.getElementById('customFabricWrapper');
+      const customInput = document.getElementById('prodCustomFabric');
+      if (!selectEl || !customWrapper || !customInput) return;
+
+      if (selectEl.value === 'Others') {
+        customWrapper.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customWrapper.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    }
+
+    const prodFabricEl = document.getElementById('prodFabric');
+    if (prodFabricEl) prodFabricEl.addEventListener('change', handleFabricDropdownChange);
+
+    function syncStatusWithPieces() {
+      const piecesEl = document.getElementById('prodPieces');
+      const statusEl = document.getElementById('prodStatus');
+      if (!piecesEl || !statusEl) return;
+
+      const pieces = Number(piecesEl.value) || 0;
+      if (pieces <= 0) {
+        statusEl.value = 'sold_out';
+      } else if (statusEl.value === 'sold_out') {
+        statusEl.value = 'available';
+      }
+    }
+
+    function resetProductForm() {
+      setValue('editProductId', '');
+      const formEl = document.getElementById('productEditorForm');
+      if (formEl) formEl.reset();
+      setValue('prodOriginalPrice', '');
+      setValue('prodDimensions', DEFAULT_DIMENSIONS);
+      setValue('prodPieces', 1);
+      setValue('prodStatus', 'available');
+      toggleHidden('customFabricWrapper', true);
+      const customInput = document.getElementById('prodCustomFabric');
+      if (customInput) {
+        customInput.required = false;
+        customInput.value = '';
+      }
+      setText('productFormHeading', 'Add New Saree to Cloud Catalog');
+      setHtml('submitProductBtn', '<span>Publish Saree Live</span>');
+      toggleHidden('cancelEditProductBtn', true);
+      clearFormImage();
+    }
+
+    function startEditSaree(id) {
+      const saree = sareeCatalog.find((s) => String(s.id) === String(id));
+      if (!saree) return;
+
+      setValue('editProductId', saree.id);
+      setValue('prodName', saree.name);
+      setValue('prodCode', saree.code);
+      setValue('prodPrice', saree.price);
+      setValue(
+        'prodOriginalPrice',
+        saree.original_price && Number(saree.original_price) > 0 ? saree.original_price : ''
+      );
+      setValue('prodDimensions', (saree.dimensions || '').trim() || DEFAULT_DIMENSIONS);
+
+      const fabricSelect = document.getElementById('prodFabric');
+      const customInput = document.getElementById('prodCustomFabric');
+      const savedFabric = (saree.fabric || '').trim();
+
+      if (STANDARD_FABRICS.includes(savedFabric)) {
+        if (fabricSelect) fabricSelect.value = savedFabric;
+        toggleHidden('customFabricWrapper', true);
+        if (customInput) {
+          customInput.required = false;
+          customInput.value = '';
+        }
+      } else {
+        if (fabricSelect) fabricSelect.value = 'Others';
+        toggleHidden('customFabricWrapper', false);
+        if (customInput) {
+          customInput.required = true;
+          customInput.value = savedFabric;
+        }
+      }
+
+      setValue('prodPieces', Number(saree.pieces) || 0);
+      setValue('prodStatus', isSareeSoldOut(saree) ? 'sold_out' : 'available');
+      setValue('prodDesc', saree.description || '');
+
+      pendingUploadBlob = null;
+      pendingUploadFilename = null;
+      setValue('prodImageFile', '');
+      setValue('prodImageUrl', saree.image_url || '');
+      updateFormImagePreview(saree.image_url || '');
+
+      setText('productFormHeading', `Edit Saree (${saree.code})`);
+      setHtml('submitProductBtn', '<span>Save Changes Live</span>');
+      toggleHidden('cancelEditProductBtn', false);
+
+      switchAdminTab('add-product');
+    }
+
+    function handleFabricDropdownChange() {
+      const selectEl = document.getElementById('prodFabric');
+      const customWrapper = document.getElementById('customFabricWrapper');
+      const customInput = document.getElementById('prodCustomFabric');
+
+      if (selectEl.value === 'Others') {
+        customWrapper.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customWrapper.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    }
+
+    document.getElementById('prodFabric').addEventListener('change', handleFabricDropdownChange);
+
+    function syncStatusWithPieces() {
+      const pieces = Number(document.getElementById('prodPieces').value) || 0;
+      const statusEl = document.getElementById('prodStatus');
+      if (pieces <= 0) {
+        statusEl.value = 'sold_out';
+      } else if (statusEl.value === 'sold_out') {
+        statusEl.value = 'available';
+      }
+    }
+
+    function resetProductForm() {
+      document.getElementById('editProductId').value = '';
+      document.getElementById('productEditorForm').reset();
+      document.getElementById('prodOriginalPrice').value = '';
+      document.getElementById('prodDimensions').value = DEFAULT_DIMENSIONS;
+      document.getElementById('prodPieces').value = 1;
+      document.getElementById('prodStatus').value = 'available';
+      document.getElementById('customFabricWrapper').classList.add('hidden');
+      document.getElementById('prodCustomFabric').required = false;
+      document.getElementById('prodCustomFabric').value = '';
+      document.getElementById('productFormHeading').textContent = 'Add New Saree to Cloud Catalog';
+      document.getElementById('submitProductBtn').innerHTML = '<span>Publish Saree Live</span>';
+      document.getElementById('cancelEditProductBtn').classList.add('hidden');
+      clearFormImage();
+    }
+
+    function startEditSaree(id) {
+      const saree = sareeCatalog.find((s) => String(s.id) === String(id));
+      if (!saree) return;
+
+      document.getElementById('editProductId').value = saree.id;
+      document.getElementById('prodName').value = saree.name;
+      document.getElementById('prodCode').value = saree.code;
+      document.getElementById('prodPrice').value = saree.price;
+      document.getElementById('prodOriginalPrice').value =
+        saree.original_price && Number(saree.original_price) > 0 ? saree.original_price : '';
+      document.getElementById('prodDimensions').value = (saree.dimensions || '').trim() || DEFAULT_DIMENSIONS;
+
+      const fabricSelect = document.getElementById('prodFabric');
+      const customWrapper = document.getElementById('customFabricWrapper');
+      const customInput = document.getElementById('prodCustomFabric');
+      const savedFabric = (saree.fabric || '').trim();
+
+      if (STANDARD_FABRICS.includes(savedFabric)) {
+        fabricSelect.value = savedFabric;
+        customWrapper.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      } else {
+        fabricSelect.value = 'Others';
+        customWrapper.classList.remove('hidden');
+        customInput.required = true;
+        customInput.value = savedFabric;
+      }
+
+      document.getElementById('prodPieces').value = Number(saree.pieces) || 0;
+      document.getElementById('prodStatus').value = isSareeSoldOut(saree) ? 'sold_out' : 'available';
+      document.getElementById('prodDesc').value = saree.description || '';
+
+      pendingUploadBlob = null;
+      pendingUploadFilename = null;
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('prodImageUrl').value = saree.image_url || '';
+      updateFormImagePreview(saree.image_url || '');
+
+      document.getElementById('productFormHeading').textContent = `Edit Saree (${saree.code})`;
+      document.getElementById('submitProductBtn').innerHTML = '<span>Save Changes Live</span>';
+      document.getElementById('cancelEditProductBtn').classList.remove('hidden');
+
+      switchAdminTab('add-product');
+    }
+
+    /**
+     * Compress Selected Image Client-Side (Max 1000px WebP/JPEG) for Fast Mobile Loading
+     */
+    function handleImageFileSelection(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1000;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return;
+              pendingUploadBlob = blob;
+              pendingUploadFilename = `saree_${Date.now()}.jpg`;
+              const previewUrl = URL.createObjectURL(blob);
+              updateFormImagePreview(previewUrl);
+            },
+            'image/jpeg',
+            0.84
+          );
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUrlInput(event) {
+      pendingUploadBlob = null;
+      pendingUploadFilename = null;
+      document.getElementById('prodImageFile').value = '';
+      updateFormImagePreview(event.target.value.trim());
+    }
+
+    function updateFormImagePreview(url) {
+      const box = document.getElementById('formImagePreviewBox');
+      const clearBtn = document.getElementById('clearUploadedImageBtn');
+      if (url) {
+        box.innerHTML = `<img src="${escapeHtml(url)}" alt="Preview" class="w-full h-full object-cover" />`;
+        clearBtn.classList.remove('hidden');
+      } else {
+        box.innerHTML = 'Woven SVG Default';
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function clearFormImage() {
+      pendingUploadBlob = null;
+      pendingUploadFilename = null;
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('prodImageUrl').value = '';
+      updateFormImagePreview('');
+    }
+
+    async function saveProductForm(event) {
+      event.preventDefault();
+      hideAdminError();
+
+      if (!supabaseClient || !currentAdminUser) {
+        showAdminError('Please sign in as Admin first.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitProductBtn');
+      const editId = document.getElementById('editProductId').value.trim();
+      const name = document.getElementById('prodName').value.trim();
+      const code = document.getElementById('prodCode').value.trim();
+      const price = Math.max(0, Number(document.getElementById('prodPrice').value) || 0);
+      const rawOriginalPrice = document.getElementById('prodOriginalPrice').value.trim();
+      const originalPrice = rawOriginalPrice ? Math.max(0, Number(rawOriginalPrice) || 0) : null;
+      const dimensions = document.getElementById('prodDimensions').value.trim() || DEFAULT_DIMENSIONS;
+      const selectedFabricOption = document.getElementById('prodFabric').value;
+      const customFabricText = document.getElementById('prodCustomFabric').value.trim();
+      const fabric = selectedFabricOption === 'Others' ? customFabricText : selectedFabricOption;
+
+      if (!fabric) {
+        showAdminError('Please specify the custom Fabric / Category type.');
+        document.getElementById('prodCustomFabric').focus();
+        return;
+      }
+
+      const pieces = Math.max(0, Number(document.getElementById('prodPieces').value) || 0);
+      const rawStatus = document.getElementById('prodStatus').value;
+      const status = pieces === 0 ? 'sold_out' : rawStatus;
+      const description = document.getElementById('prodDesc').value.trim();
+      let imageUrl = document.getElementById('prodImageUrl').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Saving to Cloud...</span>';
+
+      try {
+        // Upload compressed photo to Supabase Storage bucket if a file was picked
+        if (pendingUploadBlob && pendingUploadFilename) {
+          const { error: uploadError } = await supabaseClient.storage
+            .from(STORAGE_BUCKET)
+            .upload(pendingUploadFilename, pendingUploadBlob, {
+              contentType: 'image/jpeg',
+              upsert: true,
+            });
+
+          if (uploadError) throw uploadError;
+
+          const { data: publicUrlData } = supabaseClient.storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(pendingUploadFilename);
+
+          imageUrl = publicUrlData.publicUrl;
+        }
+
+        const payload = {
+          name,
+          code,
+          price,
+          original_price: originalPrice && originalPrice > 0 ? originalPrice : null,
+          dimensions,
+          fabric,
+          pieces,
+          status,
+          image_url: imageUrl || null,
+          description: description || null,
+        };
+
+        if (editId) {
+          const { error } = await supabaseClient.from('products').update(payload).eq('id', editId);
+          if (error) throw error;
+          showToast(`Updated ${code} live!`);
+        } else {
+          const { error } = await supabaseClient.from('products').insert([payload]);
+          if (error) throw error;
+          showToast(`Published ${code} to live catalog!`);
+        }
+
+        resetProductForm();
+        await fetchProductsFromSupabase();
+        switchAdminTab('inventory');
+      } catch (err) {
+        console.error('Save product failed:', err);
+        showAdminError(err.message || 'Could not save saree to Supabase.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = editId ? '<span>Save Changes Live</span>' : '<span>Publish Saree Live</span>';
+      }
+    }
+
+    /**
+     * Toast Feedback Helper
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      setText('toastText', message);
+      if (!toast) return;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * Close Modals on Backdrop Click or Escape Key
+     */
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') closeProductModal();
+    });
+    document.getElementById('loginModal').addEventListener('click', (e) => {
+      if (e.target.id === 'loginModal') toggleLoginModal(false);
+    });
+    document.getElementById('adminDrawer').addEventListener('click', (e) => {
+      if (e.target.id === 'adminDrawer') toggleAdminDrawer(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        toggleLoginModal(false);
+        toggleAdminDrawer(false);
+      }
+    });
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
